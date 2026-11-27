@@ -30,9 +30,10 @@ jobs:
 
       # 4. Compilation de la solution en mode Release sans re-restaurer
       - name: Build solution
-        run: dotnet build src/ProductCatalog.Api/ProductCatalog.Api.csproj --configuration Release --logger "console;verbosity=detailed" --no-restore
+        run: dotnet build src/ProductCatalog.Api/ProductCatalog.Api.csproj --configuration Release  --no-restore
       - name: Run Unit Tests
         run: >
           dotnet test tests/ProductCatalog.Tests/ProductCatalog.Tests.csproj
           --filter "FullyQualifiedName~ProductUnitTests"
           --configuration Release
+          --logger "console;verbosity=detailed"
